@@ -519,7 +519,7 @@ export default function PcReportTable() {
   // Keep each product's evidence separate even when the invoice row is grouped.
   const evidenceCell = (item: ProcessedTallyData, render: (product: ProcessedTallyData) => React.ReactNode) => {
     const products = item.originalItems || [item];
-    return <div className="min-w-[180px] max-w-[320px] whitespace-normal space-y-2 text-left">
+    return <div className="mx-auto min-w-[180px] max-w-[320px] whitespace-normal space-y-2 text-center">
       {products.map(product => <div key={product.id}>
         {products.length > 1 && <div className="font-semibold">{product.productName}</div>}
         {render(product)}
