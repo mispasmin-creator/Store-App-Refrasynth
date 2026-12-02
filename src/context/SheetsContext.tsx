@@ -382,6 +382,7 @@ export const SheetsProvider = ({ children }: { children: React.ReactNode }) => {
 
             // ✅ AUTO-REFRESH EVERY 30 SECONDS
             const intervalId = setInterval(() => {
+                if (/\/audit-data\/?$/.test(window.location.pathname)) return;
                 console.log('🔄 Auto-refreshing data...');
                 if (!refreshInFlight.current) void updateAll();
             }, 30000); // 30,000 ms = 30 seconds
